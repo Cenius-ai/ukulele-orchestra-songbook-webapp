@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="Ukulele Orchestra Songbook">
+  <rect width="32" height="32" rx="7" fill="#090d10"/>
+  <rect x="0.5" y="0.5" width="31" height="31" rx="6.5" fill="none" stroke="#2a2e33"/>
+  <path d="M19.8 6.3a1.2 1.2 0 0 1 1.4-.8l2.4.6a1.2 1.2 0 0 1 .9 1.5l-3 11.2a4.4 4.4 0 1 1-2.3-1.7l2.4-9.6a1.2 1.2 0 0 1-1.8-1.2Z" fill="#3faff3"/>
+  <circle cx="15.2" cy="21.4" r="4.6" fill="none" stroke="#3faff3" stroke-width="1.9"/>
+  <circle cx="15.2" cy="21.4" r="1.5" fill="#3faff3"/>
+</svg>

@@ -1,0 +1,128 @@
+/* Song sheet: legend, diagrams, strumming pattern ------------------------- */
+
+.sheet-page { display: flex; flex-direction: column; gap: var(--space-6); position: relative; }
+
+.sheet-head { display: flex; flex-direction: column; gap: var(--space-3); position: relative; }
+
+.sheet-head__top { display: flex; align-items: flex-start; gap: var(--space-4); flex-wrap: wrap; }
+
+.sheet-head__artist { color: var(--muted-foreground); font-size: 0.95rem; }
+
+.sheet-actions { display: flex; gap: var(--space-2); flex-wrap: wrap; margin-inline-start: auto; }
+
+.legend {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: var(--space-4) var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.legend__head { display: flex; align-items: center; gap: var(--space-3); flex-wrap: wrap; }
+.legend__head h2 { font-size: 0.95rem; }
+.legend__head .chip--tuning { margin-inline-start: auto; }
+
+.legend__list {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+}
+
+.legend__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: var(--space-2);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--hairline);
+  background: var(--background);
+  min-width: 74px;
+}
+
+.legend__name { font-size: 0.8rem; font-weight: 600; font-family: var(--font-mono); }
+
+.chord-figure { display: block; }
+
+.chord-missing {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  width: 66px;
+  height: 78px;
+  border: 1px dashed rgba(201, 48, 45, 0.6);
+  border-radius: var(--radius-sm);
+  color: #f3b3b1;
+  font-size: 0.62rem;
+  text-align: center;
+  line-height: 1.2;
+  padding: 4px;
+}
+.chord-missing strong { font-size: 0.78rem; font-family: var(--font-mono); }
+
+.strum {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: var(--space-4) var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.strum__head { display: flex; align-items: baseline; gap: var(--space-3); flex-wrap: wrap; }
+.strum__head h2 { font-size: 0.95rem; }
+.strum__pattern { font-family: var(--font-mono); font-size: 0.85rem; color: var(--accent); letter-spacing: 0.12em; }
+.strum__figure { overflow-x: auto; }
+.strum__legend { font-size: 0.76rem; color: var(--muted-foreground); display: flex; gap: var(--space-4); flex-wrap: wrap; }
+
+.sheet {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  overflow-x: auto;
+}
+
+.sheet-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 2px 4px;
+  font-size: 1.02rem;
+  line-height: 1.5;
+  min-height: 2.2em;
+}
+
+.sheet-token {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  min-width: 0;
+}
+
+.sheet-token__chord { display: flex; align-items: flex-end; }
+
+.sheet-token__text { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+.sheet-empty { color: var(--muted-foreground); font-size: 0.9rem; }
+
+.sheet-blank { min-height: 0.7em; }
+
+@media (max-width: 640px) {
+  .sheet { padding: var(--space-3); }
+  .sheet-line { font-size: 0.95rem; }
+  .legend { padding: var(--space-3); }
+  .sheet-actions { margin-inline-start: 0; width: 100%; }
+}

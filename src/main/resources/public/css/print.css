@@ -1,0 +1,103 @@
+/* Print: the gig sheet a player takes to the stand ------------------------- */
+
+@media print {
+  @page {
+    margin: 14mm 12mm;
+  }
+
+  html, body {
+    background: #ffffff !important;
+    color: #111111 !important;
+  }
+
+  body * { box-shadow: none !important; }
+
+  .topbar,
+  .skip-link,
+  .gig__actions,
+  .gig-item__tools,
+  .picker,
+  .toasts,
+  .palette,
+  .backlink,
+  .btn {
+    display: none !important;
+  }
+
+  .app-main {
+    max-width: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .gig { gap: 8mm; }
+
+  .gig__head {
+    border-bottom: 1px solid #999999;
+    padding-bottom: 3mm;
+  }
+
+  .gig__head h1 {
+    color: #111111;
+    font-size: 20pt;
+  }
+
+  .gig__meta,
+  .gig__notes,
+  .gig-item__artist,
+  .gig-item__keys,
+  .gig-item__legend {
+    color: #333333 !important;
+  }
+
+  .chip,
+  .chip--tuning,
+  .chip--key {
+    color: #111111 !important;
+    border-color: #999999 !important;
+    background: #ffffff !important;
+  }
+
+  .gig-item {
+    background: #ffffff !important;
+    border: 1px solid #bbbbbb !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+    padding: 4mm;
+  }
+
+  .gig-item__number {
+    color: #111111 !important;
+    border-color: #666666 !important;
+    background: #ffffff !important;
+  }
+
+  .gig-item__title h2 { color: #111111 !important; font-size: 13pt; }
+  .gig-item__keys strong { color: #111111 !important; }
+
+  .sheet {
+    background: #ffffff !important;
+    border: 0 !important;
+    padding: 0 !important;
+  }
+
+  .sheet-line { color: #111111 !important; font-size: 10.5pt; }
+
+  /* Diagrams stay vector-sharp: SVG is printed as vectors by the browser. */
+  .chord-figure svg { width: 44px; height: 54px; }
+  .chord-figure text { fill: #111111 !important; }
+  .chord-figure line,
+  .chord-figure rect { stroke: #111111 !important; }
+  .chord-figure circle { fill: #111111 !important; }
+
+  .legend,
+  .strum {
+    background: #ffffff !important;
+    border: 1px solid #bbbbbb !important;
+    break-inside: avoid;
+  }
+
+  .ghost-numeral { display: none !important; }
+
+  a { color: #111111 !important; text-decoration: none; }
+}

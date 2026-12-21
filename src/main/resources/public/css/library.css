@@ -1,0 +1,87 @@
+/* Songbook library --------------------------------------------------------- */
+
+.library__toolbar {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.library__search { flex: 1 1 260px; max-width: 420px; }
+
+.library__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: var(--space-3);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.song-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  height: 100%;
+  padding: var(--space-4);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--foreground);
+  transition: border-color 140ms ease, transform 140ms ease, background 140ms ease;
+}
+.song-card:hover {
+  text-decoration: none;
+  border-color: rgba(63, 175, 243, 0.55);
+  background: var(--surface-raised);
+  transform: translateY(-1px);
+}
+
+.song-card__title {
+  font-size: 1.02rem;
+  font-weight: 600;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.song-card__artist {
+  font-size: 0.84rem;
+  color: var(--muted-foreground);
+  overflow-wrap: anywhere;
+}
+
+.song-card__key {
+  position: absolute;
+  top: var(--space-3);
+  right: var(--space-3);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--accent);
+  border: 1px solid rgba(63, 175, 243, 0.4);
+  border-radius: var(--radius-sm);
+  padding: 1px 6px;
+  background: rgba(63, 175, 243, 0.08);
+  font-variant-numeric: tabular-nums;
+}
+
+.song-card__meta {
+  display: flex;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  margin-top: auto;
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--hairline);
+  font-size: 0.76rem;
+  color: var(--muted-foreground);
+  font-variant-numeric: tabular-nums;
+}
+
+.song-card__meta strong { color: var(--foreground); font-weight: 600; }
+
+.library__count { font-size: 0.8rem; color: var(--muted-foreground); font-variant-numeric: tabular-nums; }
+
+@media (max-width: 520px) {
+  .library__grid { grid-template-columns: minmax(0, 1fr); }
+}

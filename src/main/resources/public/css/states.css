@@ -1,0 +1,44 @@
+/* Shared state + diagram helper styles ------------------------------------- */
+
+.skeleton--card {
+  height: 132px;
+}
+
+.skeleton--row {
+  height: 54px;
+}
+
+.chord-figure-wrap {
+  display: inline-flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.legend__list--tight {
+  gap: var(--space-2);
+}
+
+.legend__list--tight .legend__item {
+  min-width: 56px;
+  padding: 4px;
+}
+
+.page__head-row h1 {
+  min-width: 0;
+}
+
+.empty h1 {
+  font-size: 1.3rem;
+}
+
+.banner button {
+  flex: none;
+}
+
+/* Keep dense rows readable on very narrow screens without horizontal scroll. */
+@media (max-width: 400px) {
+  .sheet-head__top { gap: var(--space-2); }
+  .chip { font-size: 0.72rem; padding: 2px 8px; }
+  .stat__value { font-size: 1.7rem; }
+  .gig-item__keys { font-size: 0.74rem; }
+}

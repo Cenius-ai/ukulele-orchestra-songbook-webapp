@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ukulele Orchestra Songbook</title>
+  <meta name="description" content="Chord sheets with real ukulele diagrams, GCEA or baritone tunings, and gig setlists with per-song key changes.">
+  <meta name="theme-color" content="#090d10">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/hanken-grotesk-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/app.css">
+  <link rel="stylesheet" href="/css/auth.css">
+  <link rel="stylesheet" href="/css/library.css">
+  <link rel="stylesheet" href="/css/sheet.css">
+  <link rel="stylesheet" href="/css/editor.css">
+  <link rel="stylesheet" href="/css/setlists.css">
+  <link rel="stylesheet" href="/css/setlist-detail.css">
+  <link rel="stylesheet" href="/css/dashboard.css">
+  <link rel="stylesheet" href="/css/states.css">
+  <link rel="stylesheet" href="/css/profile.css">
+  <link rel="stylesheet" href="/css/print.css">
+  <script type="module" src="/js/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="topbar" id="topbar" hidden>
+    <div class="topbar__inner">
+      <a class="brand" href="/dashboard" data-link aria-label="Ukulele Orchestra Songbook — dashboard">
+        <svg class="brand__mark" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
+          <path fill="currentColor" d="M14.6 2.2a1 1 0 0 1 1.2-.7l2 .5a1 1 0 0 1 .7 1.2l-2.3 9.2a3.6 3.6 0 1 1-1.9-1.4l2-8a1 1 0 0 1-1.7-.8Z"/>
+          <path fill="currentColor" d="M9.8 9.4a4 4 0 0 1 3.5 5.9l1.6 1.6a1.8 1.8 0 0 1-2.6 2.6l-1.6-1.6A4 4 0 1 1 9.8 9.4Zm.6 2.4a1.9 1.9 0 1 0 0 3.8 1.9 1.9 0 0 0 0-3.8Z"/>
+        </svg>
+        <span class="brand__name">Ukulele Orchestra <span class="brand__name-dim">Songbook</span></span>
+      </a>
+
+      <nav class="topnav" id="topnav" aria-label="Main">
+        <a href="/dashboard" data-link data-nav="dashboard">Dashboard</a>
+        <a href="/songs" data-link data-nav="songs">Songs</a>
+        <a href="/setlists" data-link data-nav="setlists">Setlists</a>
+        <a href="/profile" data-link data-nav="profile">Profile</a>
+      </nav>
+
+      <div class="topbar__tools">
+        <button class="palette-trigger" id="palette-open" type="button" aria-label="Open the command palette">
+          <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2" d="M10.5 4a6.5 6.5 0 1 1 0 13 6.5 6.5 0 0 1 0-13Zm4.8 11.3L20 20"/></svg>
+          <span>Find</span>
+          <kbd>⌘K</kbd>
+        </button>
+
+        <div class="tuning" role="group" aria-label="Instrument tuning">
+          <button class="tuning__btn" type="button" data-tuning="GCEA" aria-pressed="true">GCEA</button>
+          <button class="tuning__btn" type="button" data-tuning="BARITONE" aria-pressed="false">Baritone</button>
+        </div>
+        <span class="tuning__notes" id="tuning-notes">G · C · E · A</span>
+
+        <a class="member" id="member-chip" href="/profile" data-link aria-label="Open your profile">
+          <span class="member__initials" id="member-initials" aria-hidden="true">–</span>
+          <span class="member__name" id="member-name">Member</span>
+        </a>
+        <button class="btn btn--ghost btn--sm" id="signout" type="button">Sign out</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="app-main" tabindex="-1"></main>
+
+  <div class="palette" id="palette" hidden>
+    <div class="palette__scrim" id="palette-scrim"></div>
+    <div class="palette__panel" role="dialog" aria-modal="true" aria-labelledby="palette-label">
+      <label class="palette__label" id="palette-label" for="palette-input">Jump to a screen, song or gig</label>
+      <input class="palette__input" id="palette-input" type="text" autocomplete="off" spellcheck="false"
+             placeholder="Search songs, setlists and screens…">
+      <ul class="palette__list" id="palette-list" role="listbox" aria-labelledby="palette-label"></ul>
+      <p class="palette__hint">↑ ↓ to move · Enter to open · Esc to close</p>
+    </div>
+  </div>
+
+  <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+</body>
+</html>

@@ -1,0 +1,100 @@
+/* Setlists ---------------------------------------------------------------- */
+
+.setlists { display: flex; flex-direction: column; gap: var(--space-5); position: relative; }
+
+.setlist-new {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: var(--space-4);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+.setlist-new__wide { grid-column: 1 / -1; }
+.setlist-new__actions { grid-column: 1 / -1; display: flex; gap: var(--space-2); flex-wrap: wrap; }
+
+.setlist-rows { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-2); }
+
+.setlist-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+  padding: var(--space-3) var(--space-4);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  transition: border-color 140ms ease, background 140ms ease;
+}
+.setlist-row:hover { border-color: rgba(63, 175, 243, 0.4); background: var(--surface-raised); }
+
+.setlist-row__date {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--muted-foreground);
+  min-width: 10ch;
+  font-variant-numeric: tabular-nums;
+}
+.setlist-row__date--open { color: var(--accent); }
+
+.setlist-row__main { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1 1 220px; }
+.setlist-row__name { font-weight: 600; font-size: 0.98rem; overflow-wrap: anywhere; }
+.setlist-row__venue { font-size: 0.8rem; color: var(--muted-foreground); overflow-wrap: anywhere; }
+
+.setlist-row__count {
+  font-variant-numeric: tabular-nums;
+  font-size: 0.8rem;
+  color: var(--muted-foreground);
+  white-space: nowrap;
+}
+.setlist-row__count strong { color: var(--foreground); font-size: 1rem; }
+
+.setlist-row__actions { display: flex; gap: var(--space-2); flex-wrap: wrap; margin-inline-start: auto; }
+
+.setlist-edit {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+  width: 100%;
+}
+.setlist-edit__wide { grid-column: 1 / -1; }
+
+/* Song picker -------------------------------------------------------------- */
+
+.picker {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface-raised);
+  padding: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.picker__head { display: flex; align-items: center; gap: var(--space-3); flex-wrap: wrap; }
+.picker__head h2 { font-size: 0.95rem; }
+
+.picker__list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; max-height: 320px; overflow-y: auto; }
+
+.picker__row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+}
+.picker__row:hover { background: var(--muted); border-color: var(--hairline); }
+
+.picker__title { font-size: 0.88rem; min-width: 0; overflow-wrap: anywhere; }
+.picker__artist { font-size: 0.76rem; color: var(--muted-foreground); }
+.picker__meta { margin-inline-start: auto; display: flex; align-items: center; gap: var(--space-2); }
+
+.picker__empty { font-size: 0.84rem; color: var(--muted-foreground); }
+
+@media (max-width: 640px) {
+  .setlist-new, .setlist-edit { grid-template-columns: minmax(0, 1fr); }
+  .setlist-row { gap: var(--space-2); }
+  .setlist-row__actions { width: 100%; margin-inline-start: 0; }
+}
