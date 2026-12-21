@@ -1,0 +1,17 @@
+# Build output
+build/
+.gradle/
+out/
+
+# Runtime data (H2 file database)
+data/
+
+# Local configuration and secrets
+.env
+*.env.local
+
+# Editor / OS noise
+.idea/
+*.iml
+.vscode/
+.DS_Store

@@ -1,0 +1,72 @@
+plugins {
+    id 'java'
+    id 'application'
+    id 'com.github.johnrengelman.shadow' version '8.1.1'
+}
+
+group = 'club.ukulele'
+version = '1.0.0'
+
+ext {
+    micronautVersion = '4.6.3'
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    annotationProcessor platform("io.micronaut.platform:micronaut-platform:${micronautVersion}")
+    annotationProcessor 'io.micronaut:micronaut-inject-java'
+    annotationProcessor 'io.micronaut.serde:micronaut-serde-processor'
+    annotationProcessor 'io.micronaut.data:micronaut-data-processor'
+
+    implementation platform("io.micronaut.platform:micronaut-platform:${micronautVersion}")
+    implementation 'io.micronaut:micronaut-http-server-netty'
+    implementation 'io.micronaut.serde:micronaut-serde-jackson'
+    implementation 'io.micronaut.data:micronaut-data-hibernate-jpa'
+    implementation 'io.micronaut.sql:micronaut-jdbc-hikari'
+    implementation 'org.mindrot:jbcrypt:0.4'
+    implementation 'com.auth0:java-jwt:4.4.0'
+
+    runtimeOnly 'com.h2database:h2'
+    runtimeOnly 'ch.qos.logback:logback-classic'
+    runtimeOnly 'org.yaml:snakeyaml'
+
+    testAnnotationProcessor platform("io.micronaut.platform:micronaut-platform:${micronautVersion}")
+    testAnnotationProcessor 'io.micronaut:micronaut-inject-java'
+    testAnnotationProcessor 'io.micronaut.serde:micronaut-serde-processor'
+
+    testImplementation 'io.micronaut:micronaut-http-client'
+    testImplementation 'io.micronaut.test:micronaut-test-junit5'
+    testImplementation 'org.junit.jupiter:junit-jupiter-api'
+    testRuntimeOnly 'org.junit.jupiter:junit-jupiter-engine'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+java {
+    sourceCompatibility = JavaVersion.toVersion('21')
+    targetCompatibility = JavaVersion.toVersion('21')
+}
+
+application {
+    mainClass = 'club.ukulele.songbook.Application'
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+    testLogging {
+        events 'passed', 'failed', 'skipped'
+        exceptionFormat 'full'
+    }
+}
+
+tasks.named('shadowJar') {
+    // Micronaut discovers property-source loaders, type converters and HTTP providers through
+    // META-INF/services; without merging them the fat jar silently loses YAML configuration.
+    mergeServiceFiles()
+    archiveClassifier = 'all'
+    manifest {
+        attributes 'Main-Class': 'club.ukulele.songbook.Application'
+    }
+}

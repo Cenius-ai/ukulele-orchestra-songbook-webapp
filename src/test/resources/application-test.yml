@@ -1,0 +1,27 @@
+micronaut:
+  server:
+    host: 0.0.0.0
+    # 0 binds an ephemeral port so the suite never collides with a running app
+    port: 0
+
+datasources:
+  default:
+    url: jdbc:h2:mem:songbook-test;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: ""
+
+jpa:
+  default:
+    entity-scan:
+      packages: club.ukulele.songbook.model
+    properties:
+      hibernate:
+        hbm2ddl:
+          auto: create-drop
+        show_sql: false
+
+logger:
+  levels:
+    root: WARN
+    club.ukulele.songbook: INFO

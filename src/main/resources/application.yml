@@ -1,0 +1,40 @@
+micronaut:
+  application:
+    name: ukulele-orchestra-songbook
+  server:
+    host: 0.0.0.0
+    port: ${PORT:8080}
+  serde:
+    serialization:
+      # Always emit empty collections and nulls: the browser client relies on items: [] being present.
+      inclusion: always
+  router:
+    static-resources:
+      default:
+        enabled: true
+        mapping: /**
+        paths: classpath:public
+
+datasources:
+  default:
+    url: jdbc:h2:file:./data/songbook;DB_CLOSE_ON_EXIT=FALSE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: ""
+
+jpa:
+  default:
+    entity-scan:
+      packages: club.ukulele.songbook.model
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.H2Dialect
+        hbm2ddl:
+          auto: update
+        show_sql: false
+
+logger:
+  levels:
+    root: INFO
+    club.ukulele.songbook: INFO
+    org.hibernate: WARN
